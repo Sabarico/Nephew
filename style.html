@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joanne Fluharty - Portfolio Resume</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial Black', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: #ff6600; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .resume-container {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 850px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .top-header-bar {
+            background-color: #000000;
+            color: #ffffff;
+            text-align: right;
+            padding: 8px 24px;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .main-layout {
+            display: flex;
+            width: 100%;
+        }
+
+        .left-vertical-sidebar {
+            width: 70px;
+            background-color: #ffffff;
+            border-right: 2px solid #000000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .vertical-text {
+            transform: rotate(-90deg);
+            white-space: nowrap;
+            font-size: 1.4rem;
+            color: #000000;
+            letter-spacing: 1px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .content-grid {
+            flex-grow: 1;
+            display: grid;
+            grid-template-columns: 55% 45%;
+        }
+
+        .left-column {
+            background-color: #cccccc; 
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            border-right: 1px solid #b5b5b5;
+        }
+
+        .profile-title h1 {
+            font-size: 2.2rem;
+            line-height: 1;
+            text-transform: uppercase;
+            color: #222;
+            letter-spacing: -1px;
+        }
+        .profile-title p {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: #444;
+            margin-top: 5px;
+            font-weight: bold;
+            font-family: Arial, sans-serif;
+        }
+
+        .bio-text {
+            font-family: Arial, sans-serif;
+            font-size: 0.78rem;
+            line-height: 1.5;
+            color: #333;
+        }
+        .bio-text p { margin-bottom: 12px; }
+
+        .project-list {
+            border-top: 1px solid #999;
+            padding-top: 15px;
+        }
+        .project-list h3 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .project-row {
+            display: flex;
+            justify-content: space-between;
+            font-family: Arial, sans-serif;
+            font-size: 0.7rem;
+            padding: 4px 0;
+            border-bottom: 1px dashed #b5b5b5;
+        }
+        .project-row .year { font-weight: bold; color: #ff6600; }
+
+        .bottom-meta-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            margin-top: auto;
+            margin-left: -30px;
+            margin-right: -30px;
+            margin-bottom: -30px;
+        }
+        
+        .orange-stats {
+            background-color: #ff6600;
+            padding: 20px;
+            color: #000000;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .stat-item {
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .stat-item span { font-size: 1.1rem; font-weight: 900; }
+
+        .qr-code-zone {
+            background-color: #b5b5b5;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .mock-qr {
+            width: 45px;
+            height: 45px;
+            background-color: #111;
+            border: 3px solid #fff;
+            position: relative;
+        }
+        .mock-qr::before {
+            content: ''; position: absolute; top: 4px; left: 4px; width: 10px; height: 10px; background: white;
+        }
+        .qr-text { font-size: 0.55rem; font-family: Arial, sans-serif; text-transform: uppercase; line-height: 1.2;}
+
+        .right-column {
+            display: flex;
+            flex-direction: column;
+            background-color: #ffffff;
+        }
+
+        .skills-section {
+            padding: 30px 20px;
+        }
+        .skills-section h3 {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #777;
+            margin-bottom: 15px;
+        }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .skill-node {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .skill-node .dot {
+            width: 14px;
+            height: 14px;
+            background-color: #000;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .skill-node .label {
+            font-family: Arial, sans-serif;
+            font-size: 0.65rem;
+            font-weight: bold;
+            line-height: 1.1;
+        }
+
+        .image-feature-frame {
+            flex-grow: 1;
+            background: linear-gradient(30deg, #111 20%, #201a35 50%, #442a87 80%); /* Rich cyber lighting gradient matching photo ambiance */
+            position: relative;
+            min-height: 280px;
+            overflow: hidden;
+        }
+        .headshot-silhouette {
+            position: absolute;
+            bottom: 0;
+            left: 15%;
+            width: 75%;
+            height: 85%;
+            background-color: #0a0813;
+            border-top-left-radius: 120px;
+            border-top-right-radius: 120px;
+            box-shadow: inset -20px 0 50px rgba(0, 140, 255, 0.4), 15px 0 40px rgba(255, 102, 0, 0.3);
+        }
+
+        @media (max-width: 700px) {
+            .main-layout { flex-direction: column; }
+            .left-vertical-sidebar { width: 100%; height: 50px; border-right: none; border-bottom: 2px solid #000000; }
+            .vertical-text { transform: rotate(0); }
+            .content-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="resume-container">
+        
+        <div class="top-header-bar">
+            JFLUHARTY.COM
+        </div>
+
+        <div class="main-layout">
+            
+            <div class="left-vertical-sidebar">
+                <div class="vertical-text">
+                    603-879-7818 / PK@JFLUHARTY.COM
+                </div>
+            </div>
+
+            <div class="content-grid">
+                
+                <div class="left-column">
+                    <div class="profile-title">
+                        <h1>Sabari<br>C</h1>
+                        <p>Scenic Designer</p>
+                    </div>
+
+                    <div class="bio-text">
+                        <p>As a Distinguished Creative Director, my specialization lies in stage design, theater layout planning, and spatial architecture setups designed to immerse the viewer entirely inside performance narratives.</p>
+                        <p>For more than 12 years running, I have partnered across production organizations to marry safety constraints beautifully into physical expressions of script art.</p>
+                    </div>
+
+                    <div class="project-list">
+                        <h3>Key Projects Portfolio</h3>
+                        <div class="project-row"><span class="title">Metropolitan Arena Concept</span><span class="year">'25</span></div>
+                        <div class="project-row"><span class="title">Broadway Revival Main Stage</span><span class="year">'24</span></div>
+                        <div class="project-row"><span class="title">Underground Indierock Installation</span><span class="year">'23</span></div>
+                        <div class="project-row"><span class="title">National Opera House Redesign</span><span class="year">'22</span></div>
+                    </div>
+
+                    <div class="bottom-meta-wrap">
+                        <div class="orange-stats">
+                            <div class="stat-item"> <span>120k+</span></div>
+                            <div class="stat-item"> <span>240k+</span></div>
+                        </div>
+                        <div class="qr-code-zone">
+                            <div class="mock-qr"></div>
+                            <div class="qr-text">Scan for<br>digital<br>assets</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="right-column">
+                    
+                    <div class="skills-section">
+                        <h3>Professional Specs</h3>
+                        <div class="skills-grid">
+                            <div class="skill-node"><div class="dot"></div><div class="label">Spatial Planning</div></div>
+                            <div class="skill-node"><div class="dot"></div><div class="label">3D Engine Modeling</div></div>
+                            <div class="skill-node"><div class="dot"></div><div class="label">CAD Execution</div></div>
+                            <div class="skill-node"><div class="dot"></div><div class="label">Creative Direction</div></div>
+                            <div class="skill-node"><div class="dot"></div><div class="label">Lighting Setup</div></div>
+                            <div class="skill-node"><div class="dot"></div><div class="label">Team Orchestration</div></div>
+                        </div>
+                    </div>
+
+                    <div class="image-feature-frame">
+                        <div class="headshot-silhouette">
+                            <a href="Index.html">Go Back to the Index page that is the main Home Page</a>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div> </div> </div>
+
+</body>
+</html>
